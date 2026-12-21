@@ -20,15 +20,15 @@ class OpenRouterFailoverTest {
 
                 val client = OpenRouterClient(apiBaseUrl = server.url("/api/v1/"))
                 val reply = client.sendMessage(
-                    primaryApiKey = "sk-or-primary-test",
-                    backupApiKey = "sk-or-backup-test",
+                    primaryApiKey = "test-primary-key",
+                    backupApiKey = "test-backup-key",
                     model = "openrouter/free",
                     messages = listOf(ChatMessage("user", "Hello"))
                 )
 
                 assertEquals("Namaste, dost!", reply)
-                assertEquals("Bearer sk-or-primary-test", server.takeRequest().getHeader("Authorization"))
-                assertEquals("Bearer sk-or-backup-test", server.takeRequest().getHeader("Authorization"))
+                assertEquals("Bearer test-primary-key", server.takeRequest().getHeader("Authorization"))
+                assertEquals("Bearer test-backup-key", server.takeRequest().getHeader("Authorization"))
             } finally {
                 server.shutdown()
             }
@@ -44,7 +44,7 @@ class OpenRouterFailoverTest {
             val client = OpenRouterClient(apiBaseUrl = server.url("/api/v1/"))
 
             val reply = client.sendMessage(
-                primaryApiKey = "sk-or-test",
+                primaryApiKey = "test-api-key",
                 model = "openrouter/free",
                 messages = listOf(
                     ChatMessage("system", "Be concise"),
@@ -55,7 +55,7 @@ class OpenRouterFailoverTest {
             assertEquals("Hello from the AI", reply)
             val request = server.takeRequest()
             assertEquals("/api/v1/chat/completions", request.path)
-            assertEquals("Bearer sk-or-test", request.getHeader("Authorization"))
+            assertEquals("Bearer test-api-key", request.getHeader("Authorization"))
         } finally {
             server.shutdown()
         }
