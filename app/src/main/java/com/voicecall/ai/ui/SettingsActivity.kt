@@ -58,7 +58,7 @@ class SettingsActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22), dp(24), dp(22), dp(32))
         }
-        scroll.addView(content, ScrollView.LayoutParams(
+        scroll.addView(content, ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ))
@@ -196,7 +196,7 @@ class SettingsActivity : AppCompatActivity() {
                 isSingleLine = true
             }
         }
-        inputLayout.addView(input, TextInputLayout.LayoutParams(
+        inputLayout.addView(input, ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ))
