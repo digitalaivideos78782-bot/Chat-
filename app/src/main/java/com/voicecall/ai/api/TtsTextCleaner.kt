@@ -8,7 +8,7 @@ object TtsTextCleaner {
         return input
             .replace(Regex("(?s)" + Regex.escape(fence) + ".*?" + Regex.escape(fence)), " ")
             .replace(Regex("!\\[[^\\]]*]\\([^)]+\\)"), " ")
-            .replace(Regex("\\[([^\\]]+)]\\([^)]+\\)") { match -> match.groupValues[1] }
+            .replace(Regex("\\[([^\\]]+)]\\([^)]+\\)")) { match -> match.groupValues[1] }
             .replace(Regex("<https?://[^>]+>", RegexOption.IGNORE_CASE), " ")
             .replace(Regex("(?i)\\b(?:https?://|www\\.)\\S+"), " ")
             .replace(Regex("(?m)^\\s*[-+•]\\s+"), "")
