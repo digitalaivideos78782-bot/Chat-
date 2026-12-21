@@ -24,9 +24,9 @@ class SettingsStore(context: Context) {
 
         @Suppress("DEPRECATION")
         EncryptedSharedPreferences.create(
+            appContext,
             PREFS_NAME,
             masterKey,
-            appContext,
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
