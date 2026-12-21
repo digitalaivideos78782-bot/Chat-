@@ -15,7 +15,7 @@ import androidx.security.crypto.MasterKey
 class SettingsStore(context: Context) {
 
     private val appContext = context.applicationContext
-    private val memoryValues = mutableMapOf<String, Any>()
+    private val memoryValues: MutableMap<String, Any> = fallbackMemoryValues
 
     private val encryptedPreferences: SharedPreferences? = try {
         val masterKey = MasterKey.Builder(appContext)
@@ -112,6 +112,10 @@ class SettingsStore(context: Context) {
     }
 
     companion object {
+        // Shared across SettingsStore instances for this process only; never written unencrypted.
+        private val fallbackMemoryValues: MutableMap<String, Any> =
+            java.util.concurrent.ConcurrentHashMap()
+
         private const val PREFS_NAME = "voice_call_ai_secure_preferences"
         private const val KEY_PRIMARY = "primary_api_key"
         private const val KEY_BACKUP = "backup_api_key"
@@ -139,4 +143,10 @@ data class VoiceAppSettings(
     val customPersona: String = "",
     val ttsSpeed: Float = 1.0f,
     val ttsPitch: Float = 1.0f
-)
+) {
+    override fun toString(): String =
+        "VoiceAppSettings(primaryApiKey=REDACTED, backupApiKey=REDACTED, " +
+            "selectedModel=$selectedModel, aiName=$aiName, userName=$userName, " +
+            "languageCode=$languageCode, customPersona=$customPersona, " +
+            "ttsSpeed=$ttsSpeed, ttsPitch=$ttsPitch)"
+}
