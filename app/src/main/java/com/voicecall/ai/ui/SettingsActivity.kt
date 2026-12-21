@@ -253,7 +253,8 @@ class SettingsActivity : AppCompatActivity() {
         fetchModelsButton.text = getString(R.string.fetching_models)
         Thread {
             try {
-                val models = OpenRouterClient().fetchFreeModels(primary, current.backupApiKey)
+                val backup = backupKeyInput.text?.toString()?.trim()?.takeIf { it.isNotBlank() }
+                val models = OpenRouterClient().fetchFreeModels(primary, backup)
                 runOnUiThread {
                     fetchModelsButton.isEnabled = true
                     fetchModelsButton.text = getString(R.string.fetch_free_models)
