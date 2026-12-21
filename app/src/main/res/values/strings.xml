@@ -7,4 +7,30 @@
     <string name="start_call">Start Call</string>
     <string name="settings">Settings</string>
     <string name="home_footer">A simple space for natural conversations.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Personalize your AI friend and OpenRouter connection.</string>
+    <string name="primary_api_key">Primary OpenRouter API Key</string>
+    <string name="backup_api_key">Backup API Key 2 (optional)</string>
+    <string name="api_key_hint">sk-or-…</string>
+    <string name="model_id">Model ID</string>
+    <string name="fetch_free_models">Fetch Free Models</string>
+    <string name="ai_name">AI Name</string>
+    <string name="user_name">Your Name</string>
+    <string name="language">Language</string>
+    <string name="talking_style">Talking Style / Persona</string>
+    <string name="tts_speed">TTS Speed</string>
+    <string name="tts_pitch">TTS Pitch</string>
+    <string name="save_settings">Save Settings</string>
+    <string name="settings_saved">Settings saved.</string>
+    <string name="encrypted_storage_unavailable">Encrypted storage is unavailable. Settings are kept in memory only for this session; API keys were not saved in plaintext.</string>
+    <string name="enter_api_key">Enter a valid OpenRouter key beginning with sk-or-.</string>
+    <string name="fetching_models">Loading free models…</string>
+    <string name="select_free_model">Select a free model</string>
+    <string name="no_free_models">No free models were returned.</string>
+    <string name="model_fetch_failed">Could not fetch models. Check your API key and connection.</string>
+    <string name="primary_key_required_for_fetch">Enter your primary API key before fetching models.</string>
+    <string name="default_ai_name">Mitra</string>
+    <string name="default_language">Hindi / Hinglish (hi-IN)</string>
+    <string name="english_language">Indian English (en-IN)</string>
 </resources>

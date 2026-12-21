@@ -1,5 +1,6 @@
 package com.voicecall.ai
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -11,9 +12,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.voicecall.ai.ui.SettingsActivity
 import kotlin.math.roundToInt
 
-/** Phase 1 home screen. Call and settings behaviour will be added in later phases. */
+/** Home screen. Voice calling will be connected in Phase 3. */
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -110,6 +112,7 @@ class MainActivity : AppCompatActivity() {
             insetBottom = 0
             minHeight = dp(58)
             elevation = 0f
+            isEnabled = false
         }
         root.addView(
             startCallButton,
@@ -134,6 +137,9 @@ class MainActivity : AppCompatActivity() {
             insetBottom = 0
             minHeight = dp(54)
             elevation = 0f
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
+            }
         }
         root.addView(settingsButton, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,

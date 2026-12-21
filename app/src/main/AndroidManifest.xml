@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VoiceCallAI">
         <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
