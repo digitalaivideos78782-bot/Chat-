@@ -4,18 +4,19 @@ package com.voicecall.ai.api
 object TtsTextCleaner {
 
     fun clean(input: String): String {
+        val fence = 0x60.toChar().toString().repeat(3)
         return input
-            .replace(Regex("(?s)\\u0060\\u0060\\u0060.*?\\u0060\\u0060\\u0060"), " ")
+            .replace(Regex("(?s)" + Regex.escape(fence) + ".*?" + Regex.escape(fence)), " ")
             .replace(Regex("!\\[([^\\]]*)]\\([^)]+\\)"), " ")
-            .replace(Regex("""\\[([^\\]]+)]\\([^)]+\\)"""), "$1")
-            .replace(Regex("""<https?://[^>]+>""", RegexOption.IGNORE_CASE), " ")
-            .replace(Regex("""(?i)\\b(?:https?://|www\\.)\\S+"""), " ")
+            .replace(Regex("\\[([^\\]]+)]\\([^)]+\\)"), "$1")
+            .replace(Regex("<https?://[^>]+>", RegexOption.IGNORE_CASE), " ")
+            .replace(Regex("(?i)\\b(?:https?://|www\\.)\\S+"), " ")
             .replace(Regex("(?m)^\\s*[-+•]\\s+"), "")
             .replace("*", "")
             .replace("#", "")
             .replace("_", "")
             .replace("~", "")
-            .replace(0x60.toChar().toString(), "")
+            .replace(fence.first().toString(), "")
             .replace(">", "")
             .replace(Regex("[^\\p{L}\\p{N}\\p{M}\\s.,!?;:'’\"()\\-]"), " ")
             .replace(Regex("\\s+"), " ")
