@@ -438,6 +438,9 @@ class MainActivity : AppCompatActivity() {
                 }
             } catch (_: Exception) {
                 runOnUiThread {
+                    if (thisRequest != requestGeneration || callState.state != CallState.THINKING) {
+                        return@runOnUiThread
+                    }
                     if (callState.fail()) {
                         updateUi()
                         Toast.makeText(this, getString(R.string.ai_error), Toast.LENGTH_LONG).show()
