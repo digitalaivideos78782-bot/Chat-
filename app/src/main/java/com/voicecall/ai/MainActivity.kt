@@ -76,6 +76,7 @@ class MainActivity : AppCompatActivity() {
     private var transcriptContent = StringBuilder()
     private var callStartedAt = 0L
     private var callElapsedMs = 0L
+    private var requestGeneration = 0L
     private var released = false
 
     private val timerRunnable = object : Runnable {
@@ -400,6 +401,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleRecognizedText(text: String) {
         if (!callState.beginThinking()) return
+        recognizer?.stopListening()
+        val thisRequest = ++requestGeneration
         appendTranscript("You", text)
         updateUi()
 
@@ -423,7 +426,9 @@ class MainActivity : AppCompatActivity() {
                     messages = messages + ChatMessage("user", text)
                 )
                 runOnUiThread {
-                    if (callState.state != CallState.THINKING) return@runOnUiThread
+                    if (callState.state != CallState.THINKING || thisRequest != requestGeneration) {
+                        return@runOnUiThread
+                    }
                     history.addTurn(text, response)
                     appendTranscript(currentSettings.aiName, response)
                     if (callState.beginSpeaking()) {
@@ -470,6 +475,7 @@ class MainActivity : AppCompatActivity() {
         when (callState.state) {
             CallState.SPEAKING, CallState.THINKING -> {
                 if (callState.interrupt()) {
+                    requestGeneration++
                     speaker?.stop()
                     updateUi()
                     recognizer?.restartListening()
@@ -488,11 +494,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun retryAfterError() {
         if (!callState.recoverFromError()) return
+        requestGeneration++
         updateUi()
         recognizer?.startListening()
     }
 
     private fun endCall() {
+        requestGeneration++
         if (callState.state != CallState.IDLE) callState.endCall()
         val now = SystemClock.elapsedRealtime()
         if (callStartedAt > 0L) {
