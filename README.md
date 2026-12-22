@@ -1,8 +1,8 @@
 # Voice Call AI
 
-A lightweight, native Android foundation for a two-way live AI voice calling app. The planned conversation experience uses OpenRouter for AI responses and a casual Hindi/Hinglish voice style. The app talks directly to OpenRouter over HTTPS; no separate backend server or paid calling API is used.
+A lightweight native Android app for two-way live AI voice conversations. Android SpeechRecognizer captures Hindi/Indian English speech, OpenRouter generates replies over direct HTTPS, and Android TextToSpeech speaks them aloud. No paid calling API or separate backend server is used.
 
-## Android configuration
+## Configuration
 
 - Package: `com.voicecall.ai`
 - Minimum SDK: 26
@@ -12,24 +12,27 @@ A lightweight, native Android foundation for a two-way live AI voice calling app
 
 ## Build locally
 
-Install JDK 17, Android SDK platform 35, Android Build Tools 35.0.0, and Gradle 8.9. From the project root run:
+Install JDK 17, Android SDK platform 35, Android Build Tools 35.0.0, and Gradle 8.9. Run from the repository root:
 
 ```bash
-gradle --no-daemon testDebugUnitTest assembleDebug
+gradle --no-daemon clean testDebugUnitTest assembleDebug
 ```
 
-The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
+APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## GitHub Actions APK
+## GitHub Actions
 
-The `Build Debug APK` workflow runs on every push to `main`, or manually from the repository's **Actions** tab using **Run workflow**. It runs `testDebugUnitTest` and `assembleDebug`, then uploads the APK as the `voice-call-ai-debug-apk` artifact.
+Every push to `main` and manual `workflow_dispatch` runs unit tests and assembles a debug APK. Download the `voice-call-ai-debug-apk` artifact from the successful run's **Artifacts** section.
 
-## Phase 2
+## First run on Android
 
-- OpenRouter chat-completions and free-model listing use direct OkHttp HTTPS requests with a 25-second timeout.
-- HTTP 401, 402, and 429 responses automatically retry with the optional backup key.
-- API keys and app preferences use AndroidX EncryptedSharedPreferences. If encrypted storage cannot be initialized, the app uses session-only memory storage; it never falls back to plaintext key storage.
-- Conversation history is limited to the latest 10 turns.
-- The Settings screen configures credentials, model, names, language, persona, and future TTS speed/pitch preferences.
+1. Install the debug APK on the device and open **Voice Call AI**.
+2. Open **Settings**, enter your OpenRouter API key, select a model (or keep `openrouter/free`), and save.
+3. Start a call and grant microphone permission. Speak naturally; the app sends final recognized phrases to OpenRouter and reads responses aloud.
+4. Use **Interrupt / Tap to Speak**, **Mute**, and **Speaker / Earpiece** during a call.
 
-Speech recognition, speech synthesis, and the live voice-call loop are intentionally deferred to Phase 3. No API key or secret is committed to this repository.
+Speech recognition availability, language packs, voice quality, and audio routing depend on Android's installed speech/TTS services and device firmware. Enable Hindi/English voice data in Android Text-to-Speech settings if a preferred voice is not installed.
+
+## Safety and scope
+
+API keys remain in EncryptedSharedPreferences. If Android Keystore encryption is unavailable, settings fall back to process memory only and are not written in plaintext. The microphone is used only after the user starts a call and grants permission. The app does not use a foreground service; keep the call screen in the foreground while conversing.

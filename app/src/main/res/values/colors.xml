@@ -11,4 +11,11 @@
     <color name="outline">#343746</color>
     <color name="launcher_background">#171326</color>
     <color name="launcher_foreground">#FFFFFF</color>
+
+    <color name="call_idle">#55D6A2</color>
+    <color name="call_listening">#43D9C5</color>
+    <color name="call_thinking">#FFC56E</color>
+    <color name="call_speaking">#A99AFF</color>
+    <color name="call_muted">#8D93A7</color>
+    <color name="call_error">#FF6D82</color>
 </resources>

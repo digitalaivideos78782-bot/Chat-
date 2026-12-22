@@ -33,4 +33,36 @@
     <string name="default_ai_name">Mitra</string>
     <string name="default_language">Hindi / Hinglish (hi-IN)</string>
     <string name="english_language">Indian English (en-IN)</string>
+
+    <string name="call_ready">Ready to talk</string>
+    <string name="call_listening">Listening… बोलिए</string>
+    <string name="call_thinking">Thinking…</string>
+    <string name="call_speaking">Mitra बोल रहा है…</string>
+    <string name="call_muted">Microphone muted</string>
+    <string name="call_error">Something went wrong</string>
+    <string name="start_voice_call">Start Call</string>
+    <string name="end_voice_call">End Call</string>
+    <string name="retry_call">Retry Listening</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="interrupt">Interrupt / Tap to Speak</string>
+    <string name="speaker">Speaker</string>
+    <string name="earpiece">Earpiece</string>
+    <string name="transcript">Live Transcript</string>
+    <string name="show_transcript">Show Transcript</string>
+    <string name="hide_transcript">Hide Transcript</string>
+    <string name="transcript_empty">आपकी बातचीत यहाँ दिखाई देगी।</string>
+    <string name="permission_title">Microphone permission needed</string>
+    <string name="permission_message">Voice call के लिए microphone permission ज़रूरी है। Permission दें, फिर आराम से बात शुरू करें।</string>
+    <string name="open_app_settings">App Settings</string>
+    <string name="not_now">Not now</string>
+    <string name="missing_key_title">OpenRouter key missing</string>
+    <string name="missing_key_message">पहले Settings में अपनी OpenRouter API key save करें, फिर call शुरू करें।</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="permission_denied">Microphone permission नहीं मिली। Settings से permission enable करें।</string>
+    <string name="recognizer_unavailable">इस device पर speech recognition उपलब्ध नहीं है।</string>
+    <string name="speech_error">आवाज़ समझ नहीं आई। फिर से बोलिए।</string>
+    <string name="ai_error">AI से जवाब नहीं मिल पाया। Network और API key check करें।</string>
+    <string name="tts_error">इस device पर voice output शुरू नहीं हो पाया।</string>
+    <string name="speaker_toggle">Speaker / Earpiece</string>
 </resources>
