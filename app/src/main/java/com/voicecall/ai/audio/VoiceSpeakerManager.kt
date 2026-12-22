@@ -46,8 +46,9 @@ class VoiceSpeakerManager(
                 languageStatus != TextToSpeech.LANG_NOT_SUPPORTED
 
             if (!initialized) {
-                val fallback = if (languageCode == "en-IN") Locale("en", "IN") else Locale("hi", "IN")
+                val fallback = Locale.getDefault()
                 val fallbackStatus = tts.setLanguage(fallback)
+                selectBestVoice(tts, fallback)
                 initialized = fallbackStatus != TextToSpeech.LANG_MISSING_DATA &&
                     fallbackStatus != TextToSpeech.LANG_NOT_SUPPORTED
             }
