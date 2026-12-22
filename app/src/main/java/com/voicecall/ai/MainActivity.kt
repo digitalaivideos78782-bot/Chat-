@@ -131,7 +131,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(14), dp(20), dp(24))
         }
-        scroll.addView(root, ScrollView.LayoutParams(
+        scroll.addView(root, ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ))
@@ -210,9 +210,8 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(8), dp(14), dp(12))
         }
-        transcriptToggle = MaterialButton(
-            this, null, com.google.android.material.R.attr.materialButtonTextButtonStyle
-        ).apply {
+        transcriptToggle = MaterialButton(this).apply {
+            backgroundTintList = android.content.res.ColorStateList.valueOf(color(R.color.surface))
             text = getString(R.string.show_transcript)
             isAllCaps = false
             gravity = Gravity.START or Gravity.CENTER_VERTICAL
