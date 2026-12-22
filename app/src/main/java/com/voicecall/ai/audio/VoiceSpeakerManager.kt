@@ -1,6 +1,7 @@
 package com.voicecall.ai.audio
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -37,6 +38,12 @@ class VoiceSpeakerManager(
             }
 
             val tts = engine ?: return@TextToSpeech
+            tts.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
             val targetLocale = requestedLocale()
             val languageStatus = tts.setLanguage(targetLocale)
             selectBestVoice(tts, targetLocale)
