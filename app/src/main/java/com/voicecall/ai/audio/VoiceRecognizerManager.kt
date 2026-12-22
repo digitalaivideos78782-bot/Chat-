@@ -52,7 +52,7 @@ class VoiceRecognizerManager(
         active = false
         listening = false
         handler.removeCallbacksAndMessages(null)
-        recreateRecognizer()
+        destroyRecognizer()
     }
 
     fun release() {
